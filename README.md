@@ -84,6 +84,10 @@ license:
 - **HIP SDK + rocBLAS libraries** → from AMD / the community arch packs (see docs/01)
 - **Model weights** — SDXL/Juggernaut (CreativeML-OpenRAIL), Z-Image (Apache-2.0),
   Qwen3-TTS (its own license), IP-Adapter / CLIP — all downloaded per the docs.
+- **Any voice samples or reference clips.** Voice cloning is for voices **you have the right to
+  use** (your own, consented, or CC0). Don't clone protected/commercial voices (e.g. ElevenLabs
+  voices) or anyone without permission — for testing, use Qwen3-TTS's built-in preset voices. See
+  [docs/03](docs/03-voice-cloning-tts.md).
 
 ## Credits
 

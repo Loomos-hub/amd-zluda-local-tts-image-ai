@@ -4,6 +4,11 @@ tts_clone_example.py — Qwen3-TTS voice cloning on an AMD GPU via ZLUDA.
 A minimal, working example of the arbitrary-torch-on-ZLUDA recipe (docs/04) applied to TTS.
 Clones the voice in REF_WAV and reads TEXT in that voice.
 
+VOICE RIGHTS: only use a voice you have the right to — your own voice, a consented voice, or a
+permissive/CC0 clip. Do NOT clone protected/commercial voices (e.g. an ElevenLabs voice) or
+anyone's voice without permission. To just test your setup, use a Qwen3-TTS built-in preset voice
+instead of cloning (see docs/03). This repo ships no real or proprietary voice.
+
 Launch through the ZLUDA driver (NOT plain python):
 
     set MIOPEN_FIND_MODE=2
@@ -24,7 +29,9 @@ import torch
 import soundfile as sf
 
 # --- edit these ---
-REF_WAV  = "reference_voice.wav"          # ~10-15s clean clip of the voice to clone
+# REF_WAV: a ~10-15s clip of a voice you have the RIGHT to use (your own / consented / CC0).
+# Do NOT use protected or commercial voices. For a no-clone test, use a Qwen3 preset voice.
+REF_WAV  = "reference_voice.wav"
 REF_TEXT = "Exact transcript of the reference clip goes here."
 TEXT     = "This sentence will be spoken in the cloned voice."
 OUT      = "output.wav"

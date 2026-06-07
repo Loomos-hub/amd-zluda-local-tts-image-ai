@@ -1,7 +1,19 @@
-# 03 — Voice cloning (Qwen3-TTS) on AMD via ZLUDA
+# 03 — Voice synthesis & cloning (Qwen3-TTS) on AMD via ZLUDA
 
 The part people say can't be done. It can. This is a direct application of
 [04 — Arbitrary torch on ZLUDA](04-arbitrary-torch-on-zluda.md).
+
+> ## ⚠️ Voice rights — read this first
+> Voice cloning is powerful and easy to misuse. **Only clone voices you have the right to use:**
+> your own voice, a voice you have explicit permission for, or a clip with a permissive/CC0 license.
+> **Do NOT clone protected or commercial voices** — e.g. voices owned or licensed by a TTS provider
+> (such as ElevenLabs voices), celebrity/actor voices, or anyone who hasn't consented. That can
+> infringe copyright, licensing terms, and personality/likeness rights.
+>
+> **For testing, use Qwen3-TTS's own built-in / preset voices** — they ship with the model and need
+> no reference clip, so you can verify your setup without touching anyone else's voice. See the
+> [Qwen3-TTS docs](https://github.com/QwenLM) for the preset-speaker / text-to-speech API. The
+> examples here use neutral placeholders only — no real or proprietary voice is included in this repo.
 
 ## Why it needs special handling
 
@@ -32,9 +44,13 @@ you build your **own** venv and apply the arbitrary-torch recipe. Two extra wrin
 
 ## Cloning a voice
 
-You need a **short clean reference clip** (~10–15 s) of the target voice and its transcript.
-Then it's a few lines — see [`scripts/tts_clone_example.py`](../scripts/tts_clone_example.py).
-The essence:
+First, **confirm you have the rights to the voice** (see the box above) — your own voice, a
+consented voice, or a permissive/CC0 clip. For just verifying your ZLUDA setup, prefer a **Qwen3
+preset voice** (no reference clip needed) instead of cloning anything.
+
+To clone a voice you own/are permitted to use: you need a **short clean reference clip** (~10–15 s)
+and its transcript. Then it's a few lines — see
+[`scripts/tts_clone_example.py`](../scripts/tts_clone_example.py). The essence:
 
 ```python
 import zluda_patch            # BEFORE torch — applies the ZLUDA patches
