@@ -15,6 +15,26 @@ reusable thing in this repo. See **[docs/04-arbitrary-torch-on-zluda.md](docs/04
 
 ---
 
+## Errors this repo fixes (if a search brought you here)
+
+If you pasted one of these into Google, you're in the right place — jump to the linked guide:
+
+- `RuntimeError: GET was unable to find an engine to execute this computation`
+  (AMD VAE decode / conv, ZLUDA) → [docs/02](docs/02-image-generation.md) · [docs/05](docs/05-troubleshooting.md)
+- `cuDNN error: CUDNN_STATUS_EXECUTION_FAILED` (sampler, AMD/ZLUDA) → [docs/02](docs/02-image-generation.md)
+- `CUBLAS_STATUS_NOT_SUPPORTED` (gfx1031 / gfx1030 / gfx1032 matmul) → [docs/01](docs/01-base-setup.md)
+- ComfyUI works in the **browser** but **crashes via the API** on AMD → [docs/02](docs/02-image-generation.md)
+- `conv_transpose1d` / `conv3d` "unable to find an engine" → [docs/04](docs/04-arbitrary-torch-on-zluda.md) · [docs/05](docs/05-troubleshooting.md)
+- `CUBLAS_STATUS_NOT_SUPPORTED` when running a **non-ComfyUI** PyTorch app on ZLUDA → [docs/04](docs/04-arbitrary-torch-on-zluda.md)
+- How to run **Qwen3-TTS / voice cloning on an AMD GPU** (Windows, ZLUDA) → [docs/03](docs/03-voice-cloning-tts.md)
+- How to run **any PyTorch app** (not just ComfyUI) on an AMD GPU via ZLUDA → [docs/04](docs/04-arbitrary-torch-on-zluda.md)
+- Z-Image (Z-Image-Turbo) on AMD / RDNA2 — does it work, how fast → [docs/02](docs/02-image-generation.md)
+
+Cards this is validated on: **RX 6700 XT (gfx1031)**; approach generalizes to other RDNA2
+(RX 6600 `gfx1032`, RX 6800/6900 `gfx1030`).
+
+---
+
 ## Tested hardware / software
 
 | Thing | What was used |
