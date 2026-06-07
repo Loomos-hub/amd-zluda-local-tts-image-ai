@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model weights / large binaries — NEVER commit these (license + size).
+# Download them yourself per the docs.
+*.safetensors
+*.ckpt
+*.pth
+*.gguf
+*.bin
+*.pt
+
+# Generated media / outputs
+*.png
+*.jpg
+*.jpeg
+*.wav
+*.mp3
+*.mp4
+output/
+outputs/
+
+# Logs / scratch
+*.log
+_*.txt
+.DS_Store
+Thumbs.db
